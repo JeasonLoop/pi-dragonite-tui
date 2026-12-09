@@ -7,6 +7,13 @@
 ## 快速开始
 
 ```bash
+# 从 GitHub 安装
+pi install git:github.com/JeasonLoop/pi-dragonite-tui
+
+# 或从 npm 安装（发布后可用）
+pi install npm:pi-dragonite-tui
+
+# 或本地路径安装
 pi install /path/to/pi-dragonite-tui
 ```
 
