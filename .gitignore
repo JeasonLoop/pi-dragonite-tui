@@ -1,0 +1,11 @@
+node_modules/
+*.tgz
+.DS_Store
+.dev/
+.pi/
+tools/.preview/
+tools/*.png
+tools/*.txt
+tools/art-data.json
+tools/*.json
+__pycache__/

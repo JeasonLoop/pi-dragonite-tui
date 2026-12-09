@@ -1,0 +1,56 @@
+{
+  "name": "pi-dragonite-tui",
+  "version": "1.0.0",
+  "description": "Dragonite pixel deck visual pack for Pi: deep-sea theme, evolution-line pixel-art header, Zentui chrome, Claude-style shimmer, optional dragon rain.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "pi-package",
+    "pi-theme",
+    "pi-extension",
+    "tui",
+    "dragonite",
+    "pokemon",
+    "pi-coding-agent",
+    "theme",
+    "terminal-theme",
+    "pixel-art",
+    "nerd-font"
+  ],
+  "files": [
+    "extensions",
+    "themes",
+    "licenses",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "dev:setup": "node scripts/dev-setup.mjs",
+    "typecheck": ".dev/node_modules/.bin/tsc -p tsconfig.json",
+    "verify": "npm run check && npm run typecheck",
+    "art": "python tools/gen_art.py",
+    "pack:check": "npm pack --dry-run"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/header/index.ts",
+      "./extensions/matrix/index.ts",
+      "./extensions/zentui/index.ts",
+      "./extensions/claude-shimmer/index.ts",
+      "./extensions/changelog/index.ts"
+    ],
+    "themes": [
+      "./themes/dragonite-deck.json"
+    ]
+  }
+}
