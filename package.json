@@ -52,5 +52,13 @@
     "themes": [
       "./themes/dragonite-deck.json"
     ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JeasonLoop/pi-dragonite-tui.git"
+  },
+  "homepage": "https://github.com/JeasonLoop/pi-dragonite-tui#readme",
+  "bugs": {
+    "url": "https://github.com/JeasonLoop/pi-dragonite-tui/issues"
   }
 }
