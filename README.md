@@ -17,6 +17,9 @@ pi install npm:pi-dragonite-tui
 pi install /path/to/pi-dragonite-tui
 ```
 
+> 国内网络提示：GitHub 直连不稳定时，先在本机代理（如 Clash 7890 端口）开启的情况下安装，
+> 或带代理环境变量执行：`HTTPS_PROXY=http://127.0.0.1:7890 pi install git:github.com/JeasonLoop/pi-dragonite-tui`。
+
 然后在 `/settings` 中选择主题 **dragonite-deck**，重启一次 Pi。
 
 ## 内容一览
