@@ -16,6 +16,8 @@ import {
 import { isInteractiveTui, mixRgb, normalizeWidth } from "../shared/tui-context";
 
 const WIDGET_KEY = "dragonite-rain-engine";
+/** 跨扩展通信键：header 点击像素画时通过 globalThis 找到预览入口（jiti 模块实例不保证共享，进程级注册表最稳）。 */
+const RAIN_PREVIEW_KEY = "dragonite-rain-preview";
 const CONFIG_FILENAME = "dragonite-rain.json";
 
 /** Resolve the Matrix config path lazily so Pi `--agent-dir` / `PI_CODING_AGENT_DIR` changes after import take effect. */
@@ -568,6 +570,29 @@ export default function dragoniteRainExtension(pi: ExtensionAPI): void {
   pi.on("tool_execution_update", () => noteHostUpdate());
   pi.on("tool_execution_end", () => setPhase("working"));
 
+  /** 5 秒龙鳞雨预览；已开启工作时跳过，非交互 TUI 提示后返回。命令与 header 点击共用。 */
+  const startPreview = (ctx: ExtensionContext): void => {
+    if (!isInteractiveTui(ctx)) {
+      notify(ctx, "Dragonite Rain preview needs the interactive terminal UI", "warning");
+      return;
+    }
+    if (active && !previewing) {
+      notify(ctx, "Dragonite Rain is already running");
+      return;
+    }
+    if (!start(ctx, "thinking")) {
+      notify(ctx, "Dragonite Rain preview could not start", "warning");
+      return;
+    }
+    previewing = true;
+    const token = generation;
+    previewTimer = setTimeout(() => {
+      if (generation === token && previewing) stop();
+    }, PREVIEW_MS);
+    previewTimer.unref?.();
+    notify(ctx, "Dragonite Rain preview: 5 seconds");
+  };
+
   pi.registerCommand("dragonite-rain", {
     description: "Dragonite Rain: status | on | off | preview | fps N | density N | height N | help",
     handler: async (args, ctx) => {
@@ -607,28 +632,14 @@ export default function dragoniteRainExtension(pi: ExtensionAPI): void {
           persist(ctx, describeConfig(config));
           return;
         case "preview": {
-          if (!isInteractiveTui(ctx)) {
-            notify(ctx, "Dragonite Rain preview needs the interactive terminal UI", "warning");
-            return;
-          }
-          if (active && !previewing) {
-            notify(ctx, "Dragonite Rain is already running");
-            return;
-          }
-          if (!start(ctx, "thinking")) {
-            notify(ctx, "Dragonite Rain preview could not start", "warning");
-            return;
-          }
-          previewing = true;
-          const token = generation;
-          previewTimer = setTimeout(() => {
-            if (generation === token && previewing) stop();
-          }, PREVIEW_MS);
-          previewTimer.unref?.();
-          notify(ctx, "Dragonite Rain preview: 5 seconds");
+          startPreview(ctx);
           return;
         }
       }
     },
   });
+
+  // 注册到进程级注册表，供 header 扩展的点击交互调用
+  (globalThis as Record<string, unknown>)[RAIN_PREVIEW_KEY] = startPreview;
 }
+

@@ -1,4 +1,5 @@
-import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
+import type { TuiMouseEvent, TuiMouseEventResult } from "@earendil-works/pi-tui";
 import { bgAnsi, fgAnsi, getColorMode, hexToRgb, syncColorMode, type ColorMode, type RGB } from "../shared/color";
 import { isInteractiveTui, mixRgb, normalizeWidth } from "../shared/tui-context";
 
@@ -6,6 +7,8 @@ const ORANGE: RGB = [242, 162, 78]; // #F2A24E 快龙橙
 const TEAL: RGB = [95, 199, 166]; // #5FC7A6 龙翼青绿
 const SKY: RGB = [130, 200, 234]; // #82C8EA 天空蓝
 const LABEL = "◈  DRAGONITE CYBERDECK  ◈";
+/** 与 matrix/index.ts 一致：进程级龙鳞雨预览注册键（jiti 模块实例不保证共享）。 */
+const RAIN_PREVIEW_KEY = "dragonite-rain-preview";
 const LABEL_CHARS = [...LABEL];
 const LABEL_WIDTH = LABEL_CHARS.length;
 /** Fixed blank rows above the artwork (independent of terminal height). */
@@ -221,6 +224,8 @@ export default function dragoniteDeckHeader(pi: ExtensionAPI): void {
         let cachedWidth = -1;
         let cachedMode: ColorMode | undefined;
         let cachedLines: string[] = [];
+        // 像素画命中区域（局部坐标）：行 TOP_PADDING..+artRows，列 artPad..+artWidth
+        let geometry = { artPad: 0, artRows: 0, artWidth: 0 };
         return {
           render(width: number): string[] {
             const safeWidth = normalizeWidth(width);
@@ -230,7 +235,25 @@ export default function dragoniteDeckHeader(pi: ExtensionAPI): void {
               cachedWidth = safeWidth;
               cachedMode = colorMode;
             }
+            const artWidth = Math.min(safeWidth, ART_W);
+            geometry = {
+              artPad: centerPad(safeWidth, artWidth, -2).length,
+              artRows: Math.ceil(GRID_ROWS / 2),
+              artWidth,
+            };
             return cachedLines;
+          },
+          handleMouse(event: TuiMouseEvent): TuiMouseEventResult | undefined {
+            // 左键点击像素画 -> 触发 5 秒龙鳞雨预览（matrix 扩展通过进程级注册表暴露入口）
+            if (event.type !== "click" || event.button !== "left") return undefined;
+            const inRows = event.y >= TOP_PADDING && event.y < TOP_PADDING + geometry.artRows;
+            const inCols = event.x >= geometry.artPad && event.x < geometry.artPad + geometry.artWidth;
+            if (!inRows || !inCols) return undefined;
+            const preview = (globalThis as Record<string, unknown>)[RAIN_PREVIEW_KEY] as
+              | ((ctx: ExtensionContext) => void)
+              | undefined;
+            preview?.(ctx);
+            return { handled: true };
           },
           invalidate() {
             cachedWidth = -1;

@@ -29,7 +29,7 @@ pi install /path/to/pi-dragonite-tui
 | 组件 | 作用 |
 | --- | --- |
 | **主题** `dragonite-deck` | 深海夜色暗色配色（快龙橙 / 龙翼青绿 / 天空蓝 / 奶油白），含全屏滚动条与搜索颜色 |
-| **Header** | 进化线像素画启动头部（终端半块字符渲染，真彩 ANSI 逐格上色，静态） |
+| **Header** | 进化线像素画启动头部（终端半块字符渲染，真彩 ANSI 逐格上色，静态）；**左键点击像素画触发 5 秒龙鳞雨预览** |
 | **Zentui** | 编辑器边框、Starship 风格页脚、工具/消息卡片边框 |
 | **Claude shimmer** | 工作行动画，橙色→青绿微光扫过，含 effort 与 token HUD |
 | **Matrix** | 工作时的龙鳞雨彩色小组件 — **默认关闭**，`/dragonite-rain on` |
