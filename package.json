@@ -51,7 +51,8 @@
     ],
     "themes": [
       "./themes/dragonite-deck.json"
-    ]
+    ],
+    "image": "https://raw.githubusercontent.com/JeasonLoop/pi-dragonite-tui/main/docs/screenshots/header.png"
   },
   "repository": {
     "type": "git",

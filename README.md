@@ -4,6 +4,8 @@
 
 一个宝可梦快龙（Dragonite）主题的 Pi 视觉包，仿照 [pi-sakura-cyberdeck](https://github.com/beautifulrem/pi-sakura-cyberdeck) 的结构复刻：以"迷你龙 → 哈克龙 → 快龙"进化线像素画作为启动头部，配色取自快龙的橙、龙翼青绿与深海夜色。
 
+![Dragonite deck header](docs/screenshots/header.png)
+
 ## 快速开始
 
 ```bash
