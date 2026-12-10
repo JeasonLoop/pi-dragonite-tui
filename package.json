@@ -1,6 +1,6 @@
 {
   "name": "pi-dragonite-tui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Dragonite pixel deck visual pack for Pi: deep-sea theme, evolution-line pixel-art header, Zentui chrome, Claude-style shimmer, optional dragon rain.",
   "type": "module",
   "license": "MIT",
