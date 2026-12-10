@@ -1,6 +1,6 @@
 # pi-dragonite-tui
 
-**v1.0.0** — 快龙主题的 [Pi](https://pi.dev) 视觉包：深海夜色主题、进化线像素画头部、Zentui 边框卡片、Claude 风格工作行与 Starship 风格页脚，无运行时依赖。
+**v1.0.1** — 快龙主题的 [Pi](https://pi.dev) 视觉包：深海夜色主题、进化线像素画头部、Zentui 边框卡片、Claude 风格工作行与 Starship 风格页脚，无运行时依赖。
 
 一个宝可梦快龙（Dragonite）主题的 Pi 视觉包，仿照 [pi-sakura-cyberdeck](https://github.com/beautifulrem/pi-sakura-cyberdeck) 的结构复刻：以"迷你龙 → 哈克龙 → 快龙"进化线像素画作为启动头部，配色取自快龙的橙、龙翼青绿与深海夜色。
 
@@ -91,6 +91,11 @@ npm run art           # 重新生成头部像素画（需要 Python + Pillow）
 MIT。Zentui 是 [pi-zentui](https://github.com/lmilojevicc/pi-zentui)（MIT）的修改版，见 NOTICE。
 
 ## 更新日志
+
+### 1.0.1
+
+* Quiet 模式（`/zentui quiet enable`，移植自 Wing900/pi-quiet）：工具压成单行 ✓/✗ + 极简摘要，思考折叠为 ✦ Thought；默认关闭。
+* 头部像素画左键点击触发 5 秒龙鳞雨预览。
 
 ### 1.0.0
 
