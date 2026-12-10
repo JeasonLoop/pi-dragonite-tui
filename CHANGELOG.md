@@ -9,3 +9,4 @@
 * Claude 风格工作行：橙→青绿微光扫过，effort 与 token HUD。
 * 龙鳞雨：可选彩色雨动画，默认关闭（`/dragonite-rain on`）；左键点击头部像素画可触发 5 秒预览。
 * `/dragonite-changelog`：包更新日志查看器。
+* Quiet 模式（`/zentui quiet enable`，移植自 Wing900/pi-quiet）：单行工具行 ✓/✗ + 极简摘要（Ctrl+E 展开完整输出），思考自动折叠为 ✦ Thought；默认关闭，保留渐变卡片外观。

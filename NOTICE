@@ -4,3 +4,8 @@ License: MIT. Full license text: licenses/pi-zentui-MIT.txt
 
 Modifications include the dragonite-deck palette, truecolor gradient editor
 chrome, package-specific defaults, and package-specific configuration path.
+
+This package includes a port of pi-quiet by Wing900 (quiet mode: compact
+one-line tool rows and thinking collapse).
+Original project: https://github.com/Wing900/pi-quiet
+License: MIT.

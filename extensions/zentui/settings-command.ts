@@ -121,6 +121,7 @@ const featureSettingLabels: Record<FeatureSettingId, string> = {
 	messageStyle: "Message & tool styling",
 	thinkingTrail: "Thought trail",
 	copyFriendly: "Copy-friendly mode",
+	quietMode: "Quiet tool lines",
 };
 
 const featureSettingDescriptions: Record<FeatureSettingId, string> = {
@@ -132,6 +133,8 @@ const featureSettingDescriptions: Record<FeatureSettingId, string> = {
 		"Collapse visible thinking blocks (and <thinking> tags in replies) into a compact \"✦ Thought trail\" digest. Display-only; Ctrl+T still toggles thinking.",
 	copyFriendly:
 		"Hide editor and previous-message rail glyphs for cleaner native terminal selection.",
+	quietMode:
+		"Compact one-line tool rows (\u2713/\u2717 + summary, Ctrl+E expands) instead of gradient cards; thinking collapses to a hidden \u2726 Thought label. Reload Pi or /reload after toggling.",
 };
 
 const FOOTER_PULSE_SETTING_ID = "footerPulse";
@@ -190,6 +193,8 @@ const directTargets: Record<string, DirectTarget> = {
 	"thinking-trail": "thinkingTrail",
 	thinking: "thinkingTrail",
 	trail: "thinkingTrail",
+	quiet: "quietMode",
+	"quiet-mode": "quietMode",
 	"copy-friendly": "copyFriendly",
 	copyfriendly: "copyFriendly",
 	copy: "copyFriendly",

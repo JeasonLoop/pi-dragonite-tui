@@ -47,6 +47,7 @@
       "./extensions/matrix/index.ts",
       "./extensions/zentui/index.ts",
       "./extensions/claude-shimmer/index.ts",
+      "./extensions/quiet/index.ts",
       "./extensions/changelog/index.ts"
     ],
     "themes": [

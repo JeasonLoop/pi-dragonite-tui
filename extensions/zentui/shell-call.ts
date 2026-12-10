@@ -195,9 +195,15 @@ class ShellCall implements Component {
 	}
 }
 
-export function registerShellCallRenderer(pi: ExtensionAPI, enabled: () => boolean): void {
+export function registerShellCallRenderer(
+	pi: ExtensionAPI,
+	enabled: () => boolean,
+	/** Quiet mode bypass: compact tool rows render themselves; skip the native-grammar composite. */
+	bypass?: () => boolean,
+): void {
 	if (typeof pi.registerToolRenderer !== "function") return;
 	pi.registerToolRenderer((name, next) => {
+		if (bypass?.() === true) return next();
 		const original = next();
 		if ((name !== "bash" && name !== "powershell") || !original?.renderCall) return original;
 		return {

@@ -216,6 +216,8 @@ function buildCard(
 export function installToolExecutionStyle(
 	getTheme?: () => Theme | undefined,
 	getRightInset?: () => number,
+	/** Live gate: return false to render tools unframed (quiet mode's compact one-liners). */
+	shouldFrame?: () => boolean,
 ): Cleanup {
 	const cards = new WeakMap<object, CardRender>();
 	const captures = new WeakMap<object, CardMouseCapture>();
@@ -225,6 +227,7 @@ export function installToolExecutionStyle(
 		"render",
 		"tool-execution-render",
 		({ predecessor, receiver, args }) => {
+			if (shouldFrame?.() === false) return Reflect.apply(predecessor, receiver, args);
 			const rawWidth = args[0];
 			const runtime = receiver as ToolExecutionRuntime;
 			const status = toolStatus(runtime);

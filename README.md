@@ -32,6 +32,7 @@ pi install /path/to/pi-dragonite-tui
 | **Header** | 进化线像素画启动头部（终端半块字符渲染，真彩 ANSI 逐格上色，静态）；**左键点击像素画触发 5 秒龙鳞雨预览** |
 | **Zentui** | 编辑器边框、Starship 风格页脚、工具/消息卡片边框 |
 | **Claude shimmer** | 工作行动画，橙色→青绿微光扫过，含 effort 与 token HUD |
+| **Quiet 模式** | `/zentui quiet enable`：工具压成单行 ✓/✗ + 摘要（Ctrl+E 展开），思考折叠为 ✦ Thought 标签 |
 | **Matrix** | 工作时的龙鳞雨彩色小组件 — **默认关闭**，`/dragonite-rain on` |
 
 无运行时依赖；除三处受保护的渲染补丁（用户消息、工具卡片边框、选择器边框）外全部使用 Pi 公开扩展 API。
@@ -53,6 +54,7 @@ pi install /path/to/pi-dragonite-tui
 /dragonite-rain fps N | density N | height N
 /dragonite-changelog [version]    可滚动更新日志（q / Esc 关闭）
 /zentui                           设置面板（编辑器、页脚、消息、图标、颜色…）
+/zentui quiet enable|disable      极简模式：单行工具行 + 思考折叠（重载生效）
 ```
 
 ## 环境要求

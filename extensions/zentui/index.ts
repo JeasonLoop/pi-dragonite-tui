@@ -240,7 +240,11 @@ export default function (pi: ExtensionAPI) {
 	// Public, display-only markdown transformer (Pi >= 0.87.1): compress visible thinking
 	// blocks into a compact trail. Registered once; toggling the feature is read live.
 	registerThinkingTrail(pi, () => currentConfig.features.thinkingTrail);
-	registerShellCallRenderer(pi, () => currentConfig.features.messageStyle);
+	registerShellCallRenderer(
+		pi,
+		() => currentConfig.features.messageStyle,
+		() => currentConfig.features.quietMode,
+	);
 	const getThinkingLevel = () =>
 		sessionLifecycle.isCurrent() ? pi.getThinkingLevel() : ("off" as const);
 	const getProbePlan = (): ProjectProbePlan => {
@@ -385,7 +389,9 @@ export default function (pi: ExtensionAPI) {
 		const getTranscriptRightInset = () => transcriptRightInset(pi, activeTui);
 		tryInstall(() => installSelectorBorderStyle(getActiveTheme, getCurrentConfig));
 		tryInstall(() => installUserMessageStyle(getActiveTheme, getCurrentConfig, getTranscriptRightInset));
-		tryInstall(() => installToolExecutionStyle(getActiveTheme, getTranscriptRightInset));
+		tryInstall(() =>
+			installToolExecutionStyle(getActiveTheme, getTranscriptRightInset, () => !currentConfig.features.quietMode),
+		);
 		tryInstall(() => installCustomMessageStyle(getActiveTheme, getTranscriptRightInset));
 		cleanupPrototypePatches = () => {
 			for (let i = disposers.length - 1; i >= 0; i -= 1) {

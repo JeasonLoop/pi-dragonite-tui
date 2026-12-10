@@ -56,6 +56,8 @@ export type UiFeaturesConfig = {
 	messageStyle: boolean;
 	/** Collapse visible thinking blocks into a compact "✦ Thought trail" digest. */
 	thinkingTrail: boolean;
+	/** Quiet mode: compact one-line tool rows (✓/✗) instead of gradient cards; collapses thinking. */
+	quietMode: boolean;
 };
 
 export type AnimationsConfig = {
@@ -240,6 +242,7 @@ const DEFAULT_FEATURES: UiFeaturesConfig = {
 	copyFriendly: false,
 	messageStyle: true,
 	thinkingTrail: true,
+	quietMode: false,
 };
 
 const DEFAULT_ANIMATIONS: AnimationsConfig = {
@@ -477,6 +480,7 @@ function normalizeUiFeatures(record: Record<string, unknown>): UiFeaturesConfig 
 			typeof record.thinkingTrail === "boolean"
 				? record.thinkingTrail
 				: DEFAULT_FEATURES.thinkingTrail,
+		quietMode: typeof record.quietMode === "boolean" ? record.quietMode : DEFAULT_FEATURES.quietMode,
 	};
 }
 
